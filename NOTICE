@@ -1,0 +1,7 @@
+Product packings and lattices with a 6-frame in dimension 16
+Timothy McGirl · 27 December 2026
+
+This is an AI-assisted preprint. Tempest supplied the product formulation, the nine sets of integer coefficients and the 6-frame construction. Codex developed the Lean proofs from separated words through the Euclidean packing and covolume statements.
+
+The external Lean, Lake and Mathlib dependencies are obtained separately
+under their respective licenses. Their authors do not endorse this work.

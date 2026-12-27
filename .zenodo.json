@@ -1,0 +1,30 @@
+{
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "title": "Product packings and lattices with a 6-frame in dimension 16",
+  "creators": [
+    {
+      "name": "McGirl, Timothy"
+    }
+  ],
+  "version": "1.0.0",
+  "publication_date": "2026-12-27",
+  "access_right": "open",
+  "license": "other-closed",
+  "description": "For unit balls with centers at distance at least two, we determine the maximum density of period-six grid packings whose residues split into independent binary and ternary codes of sizes a power of two and a power of three, respectively. The codes can be nonlinear. A projection argument and positivity with one factor fixed reduce the upper bound to nine integer certificates. We obtain a sharp minimum covolume of 16 for intermediate lattices and the maximum packing density for integral lattices containing a 6-frame.",
+  "keywords": [
+    "sphere packing",
+    "dimension 16",
+    "Cartesian products",
+    "6-frames",
+    "lattices",
+    "Lean 4"
+  ],
+  "notes": "AI-assisted preprint. No claim of external peer review or historical priority. All rights reserved in original material to the extent protected by law. See LICENSE and NOTICE for scope.",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/grapheneaffiliate/sphere-packing-16-product",
+      "relation": "isSupplementedBy"
+    }
+  ]
+}
