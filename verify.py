@@ -70,7 +70,11 @@ def metadata(c,z):
     assert z["publication_type"] == "preprint" and z["upload_type"] == "publication"
     assert z["license"] == "other-closed" and "AI-assisted" in z["notes"]
     assert c["repository-code"] == REPO
-    assert z["related_identifiers"] == [{"identifier":REPO,"relation":"isSupplementedBy"}]
+    assert z["related_identifiers"] == [{"identifier":RELEASE,"relation":"isSupplementedBy"}]
+    assert z["doi"] == c["doi"] == c["preferred-citation"]["doi"] == DOI
+    assert c["preferred-citation"]["url"] == "https://doi.org/"+DOI
+    assert c["preferred-citation"]["authors"] == c["authors"]
+    assert "https://doi.org/"+DOI in (ROOT/"paper.py").read_text()
 
 
 def check_scope():
@@ -127,7 +131,7 @@ def check_edition():
     check_scope()
     c,z=[json.loads((ROOT/name).read_text()) for name in ["CITATION.cff",".zenodo.json"]]
     metadata(c,z)
-    for key,bad in (("license","mit"),("version","1.0.1"),("creators",[]),("title","other")):
+    for key,bad in (("license","mit"),("version","1.0.1"),("creators",[]),("title","other"),("doi","10.5281/zenodo.0")):
         try:
             metadata(c,dict(z,**{key:bad}))
         except AssertionError:
@@ -138,10 +142,13 @@ def check_edition():
         assert body.startswith("# "+TITLE+"\n")
         body = re.sub(r"\$\$.*?\$\$|\$[^$]*\$", "", body, flags=re.S)
         for url in re.findall(r"\]\(([^)\s]+)\)",body):
-            if url.startswith("#") or url==REPO:
+            if url.startswith("#") or url in (REPO,RELEASE,"https://doi.org/"+DOI,PAPER,SOURCE):
                 continue
             assert (ROOT/url).exists() and (ROOT/url).resolve().is_relative_to(ROOT),url
-    print("PASS edition and links. REJECT four metadata changes",flush=True)
+    home = (ROOT/"README.md").read_text()
+    for url in (PAPER,SOURCE,RELEASE,"https://doi.org/"+DOI):
+        assert "]("+url+")" in home
+    print("PASS edition, DOI and links. REJECT five metadata changes",flush=True)
 
 
 def exact(scratch):
@@ -155,6 +162,10 @@ def exact(scratch):
 
 TITLE = 'Product packings and lattices with a 6-frame in dimension 16'
 REPO = 'https://github.com/grapheneaffiliate/sphere-packing-16-product'
+RELEASE = REPO + '/releases/tag/v1.0.0'
+DOI = '10.5281/zenodo.25693065'
+PAPER = 'https://zenodo.org/records/25693065/files/sphere-packing-16-product-v1.0.0.pdf?download=1'
+SOURCE = 'https://zenodo.org/records/25693065/files/sphere-packing-16-product-v1.0.0.zip?download=1'
 
 def output(*cmd):
     return subprocess.check_output(cmd, text=True, stderr=subprocess.STDOUT, cwd=ROOT / "lean").strip()

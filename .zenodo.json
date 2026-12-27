@@ -23,8 +23,9 @@
   "notes": "AI-assisted preprint. No claim of external peer review or historical priority. All rights reserved in original material to the extent protected by law. See LICENSE and NOTICE for scope.",
   "related_identifiers": [
     {
-      "identifier": "https://github.com/grapheneaffiliate/sphere-packing-16-product",
+      "identifier": "https://github.com/grapheneaffiliate/sphere-packing-16-product/releases/tag/v1.0.0",
       "relation": "isSupplementedBy"
     }
-  ]
+  ],
+  "doi": "10.5281/zenodo.25693065"
 }

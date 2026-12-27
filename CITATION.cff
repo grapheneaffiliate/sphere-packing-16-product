@@ -33,8 +33,10 @@
       }
     ],
     "year": 2026,
-    "url": "https://github.com/grapheneaffiliate/sphere-packing-16-product",
+    "url": "https://doi.org/10.5281/zenodo.25693065",
     "version": "1.0.0",
-    "date-released": "2026-12-27"
-  }
+    "date-released": "2026-12-27",
+    "doi": "10.5281/zenodo.25693065"
+  },
+  "doi": "10.5281/zenodo.25693065"
 }

@@ -56,7 +56,7 @@ HEADER = r"""
 \vspace{4mm}
 {\raggedright\sffamily\bfseries\LARGE\color{ink}@@DISPLAY@@\par}
 \vspace{1mm}
-{\sffamily\large Timothy McGirl\par}
+{\sffamily\large Timothy McGirl\hfill\small\href{https://doi.org/10.5281/zenodo.25693065}{doi.org/10.5281/zenodo.25693065}\par}
 \vspace{2mm}
 \begin{minipage}{\linewidth}
 {\small\textbf{Abstract.} @@ABSTRACT@@\par}
